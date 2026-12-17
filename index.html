@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -7,11 +7,12 @@
     <title>Night City Wiki</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body class="bg-[#111111] text-white">
 
-    <header class="flex justify-between items-center px-8 py-5 border-b  border-blue-400">
+    <header class="flex justify-between items-center px-8 py-5 border-b border-blue-400">
 
         <h1 class="text-2xl font-bold">
             Night City <span class="text-yellow-400">Wiki</span>
@@ -32,22 +33,24 @@
             </h2>
 
             <p class="text-zinc-400 mb-8">
-                Tudo oque acontece em Night City você encontra aqui.
+                Tudo o que acontece em Night City você encontra aqui.
             </p>
 
-            <div class="flex max-w-xl mx-auto">
+       
+            <form id="search-form" class="flex max-w-xl mx-auto">
 
                 <input
+                    id="search-input"
                     type="text"
                     placeholder="O que você está procurando?"
                     class="w-full bg-zinc-900 border border-zinc-700 px-4 py-3 outline-none focus:border-yellow-400"
                 >
 
-                <button class="bg-yellow-400 text-black px-6 font-semibold">
+                <button type="submit" class="bg-yellow-400 text-black px-6 font-semibold">
                     Buscar
                 </button>
 
-            </div>
+            </form>
 
         </section>
 
@@ -59,42 +62,68 @@
 
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
 
-                <div class="bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                <button data-category="Personagens" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
                     <h4 class="text-lg font-semibold">Personagens</h4>
                     <p class="text-zinc-500 text-sm mt-2">Conheça as lendas de Night City.</p>
-                </div>
+                </button>
 
-                <div class="bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                <button data-category="Gangues" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
                     <h4 class="text-lg font-semibold">Gangues</h4>
                     <p class="text-zinc-500 text-sm mt-2">Conheça aqueles que comandam as ruas.</p>
-                </div>
+                </button>
 
-                <div class="bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                <button data-category="Corporações" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
                     <h4 class="text-lg font-semibold">Corporações</h4>
                     <p class="text-zinc-500 text-sm mt-2">As megacorporações que controlam Night City.</p>
-                </div>
+                </button>
 
-                <div class="bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                <button data-category="Armas" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
                     <h4 class="text-lg font-semibold">Armas</h4>
                     <p class="text-zinc-500 text-sm mt-2">Equipamentos e armamentos.</p>
-                </div>
+                </button>
 
-                <div class="bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                <button data-category="Veículos" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
                     <h4 class="text-lg font-semibold">Veículos</h4>
                     <p class="text-zinc-500 text-sm mt-2">Carros e motos de Night City.</p>
-                </div>
+                </button>
 
-                <div class="bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                <button data-category="Locais" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
                     <h4 class="text-lg font-semibold">Locais</h4>
                     <p class="text-zinc-500 text-sm mt-2">Explore os lugares da cidade.</p>
-                </div>
+                </button>
 
-                <div class="bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                <button data-category="Cyberware" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
                     <h4 class="text-lg font-semibold">Cyberware</h4>
                     <p class="text-zinc-500 text-sm mt-2">Implantes e modificações cibernéticas.</p>
-                </div>
+                </button>
+
+                <button data-category="Armas" class="category-card text-left bg-zinc-900 border border-zinc-800 p-6 hover:border-yellow-400 transition">
+                    <h4 class="text-lg font-semibold">Armas</h4>
+                    <p class="text-zinc-500 text-sm mt-2">Equipamentos e armamentos.</p>
+                </button>
 
             </div>
+
+        </section>
+
+        <section id="results-section" class="mt-16 hidden">
+
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="results-title" class="text-2xl font-bold">
+                    Resultados
+                </h3>
+
+                <button id="clear-filter" class="text-yellow-400 hover:text-yellow-300">
+                    Limpar filtro
+                </button>
+            </div>
+
+            <div id="results-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            </div>
+
+            <p id="no-results" class="text-zinc-500 hidden">
+                Nenhum resultado encontrado.
+            </p>
 
         </section>
 
