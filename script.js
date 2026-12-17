@@ -28,7 +28,6 @@ const paginas = [
     { nome: "Mr. Hands", categoria: "Personagens", descricao: "Fixer onipotente de Pacifica e Dogtown, opera via holograma e busca controlar o distrito" },
     { nome: "Aurore Cassel (Skylight)", categoria: "Personagens", descricao: "Netrunner de elite, metade da dupla Skylight, aparece na operação Black Sapphire" },
     { nome: "Aymeric", categoria: "Personagens", descricao: "Irmão de Aurore e parceiro na dupla de netrunners Skylight" },
-    { nome: "Stella Ramos", categoria: "Personagens", descricao: "Contato local em Dogtown que ajuda V na missão 'Aguardando Dodger'" },
     { nome: "Saul Bright", categoria: "Personagens", descricao: "Líder do clã Aldecaldos e tio de Panam, figura paterna dos nômades" },
     { nome: "Wakako Okada", categoria: "Personagens", descricao: "Fixer japonesa que integra a equipe do assalto ao Konpeki" },
     { nome: "Myron Reed", categoria: "Personagens", descricao: "Filho de Solomon Reed, jovem com habilidades excepcionais em Dogtown" },
